@@ -194,22 +194,18 @@ Copy `mcp.json` or use the configuration:
 ```json
 {
   "mcpServers": {
-    "newman-docker": {
-      "command": "docker",
-      "args": [
-        "run",
-        "-i",
-        "--rm",
-        "-v",
-        "${workspaceFolder}:/etc/newman",
-        "-e",
-        "POSTMAN_API_KEY",
-        "newman-mcp-server"
-      ],
-      "env": {
-        "POSTMAN_API_KEY": "your_key_here"
-      }
-    }
+       "newman-docker": {
+         "command": "docker",
+         "args": [
+           "run", "-i", "--rm",
+           "-v", "${workspaceFolder}:/etc/newman",
+           "-e", "POSTMAN_API_KEY",
+           "newman-mcp-server"
+         ],
+         "env": {
+           "POSTMAN_API_KEY": "your_key_here"
+         }
+       }
   }
 }
 ```
