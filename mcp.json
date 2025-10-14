@@ -1,0 +1,30 @@
+{
+  "mcpServers": {
+    "newman-docker": {
+      "command": "docker",
+      "args": [
+        "run",
+        "-i",
+        "--rm",
+        "-v",
+        "${workspaceFolder}:/etc/newman",
+        "-e",
+        "POSTMAN_API_KEY",
+        "newman-mcp-server"
+      ],
+      "env": {
+        "POSTMAN_API_KEY": ""
+      }
+    },
+    "newman-local": {
+      "command": "node",
+      "args": [
+        "src/server.js"
+      ],
+      "env": {
+        "POSTMAN_API_KEY": "",
+        "WORKSPACE_DIR": "${workspaceFolder}"
+      }
+    }
+  }
+}

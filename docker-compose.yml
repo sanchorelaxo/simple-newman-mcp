@@ -1,0 +1,40 @@
+version: '3.8'
+
+services:
+  # Newman MCP Server (stdio-based)
+  # This is meant to be invoked via docker run with -i flag
+  # See mcp.json configuration for usage
+  newman-mcp:
+    build:
+      context: .
+      dockerfile: Dockerfile.mcp
+    container_name: newman-mcp-server
+    environment:
+      - POSTMAN_API_KEY=${POSTMAN_API_KEY}
+      - POSTMAN_WORKSPACE_ID=${POSTMAN_WORKSPACE_ID:-}
+      - NODE_ENV=${NODE_ENV:-production}
+      - WORKSPACE_DIR=/etc/newman
+      - MCP_DEBUG=${MCP_DEBUG:-false}
+    volumes:
+      # Mount current directory to /etc/newman for collection files and reports
+      - ./:/etc/newman
+    stdin_open: true
+    tty: false
+    profiles:
+      - mcp
+
+  # Optional: Standalone Newman container for direct CLI usage
+  newman-cli:
+    image: postman/newman:6-ubuntu
+    container_name: newman-cli
+    environment:
+      - POSTMAN_API_KEY=${POSTMAN_API_KEY}
+    volumes:
+      - ./:/etc/newman
+    working_dir: /etc/newman
+    # This container is for one-off commands, not a service
+    entrypoint: ["/bin/bash"]
+    stdin_open: true
+    tty: true
+    profiles:
+      - cli

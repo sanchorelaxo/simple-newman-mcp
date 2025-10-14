@@ -1,0 +1,22 @@
+FROM node:18-alpine
+
+# Set working directory
+WORKDIR /app
+
+# Install newman globally (for CLI access if needed)
+RUN npm install -g newman@6.1.1
+
+# Copy package files
+COPY package*.json ./
+
+# Install dependencies
+RUN npm install --production
+
+# Copy application files
+COPY src/ ./src/
+
+# Create workspace directory
+RUN mkdir -p /etc/newman && chmod 777 /etc/newman
+
+# Run the MCP server via stdio
+CMD ["node", "src/server.js"]
